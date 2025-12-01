@@ -1,38 +1,38 @@
-# sv
+# Ocean Weather (Svelte)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A simple, modern weather app. Search for a city and view current weather.
+- Ocean Professional theme (blue with amber accents)
+- Debounced search with Enter submit
+- Loading and error states
+- Configurable API base via `VITE_API_BASE`; falls back to Open‑Meteo (no API key)
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
+## Run locally
 ```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
+npm install
 npm run dev
+```
+App runs on http://localhost:3000
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+## Environment variables
+- VITE_API_BASE: Optional base URL to a custom weather API. If set, the app calls `${VITE_API_BASE}/weather?city=<CITY>`.
+  The response is adapted into the UI. If the endpoint fails or is unset, the app falls back to Open‑Meteo.
+- Other variables are not required for this app.
+
+Tip: To test fallback, leave `VITE_API_BASE` unset.
+
+## Custom API response shape
+Expected fields (others ignored):
+```json
+{
+  "city": "London",
+  "country": "GB",
+  "temperatureC": 18.4,
+  "condition": "Cloudy",
+  "humidity": 72,
+  "windKph": 19,
+  "icon": "☁️"
+}
 ```
 
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Styling
+Colors and layout are defined in `src/app.css`. Components use a card layout with rounded corners, subtle shadows and gradient accents.

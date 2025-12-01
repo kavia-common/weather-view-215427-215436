@@ -1,5 +1,5 @@
 <script lang="ts">
-    import '../app.css';
+    import "../app.css";
     let { children } = $props();
 </script>
 
@@ -9,9 +9,11 @@
 
 <style>
     main {
-        display: flex;
         min-height: 100vh;
-        align-items: center;
+        display: flex;
+        align-items: flex-start;
         justify-content: center;
+        padding-top: 8vh;
+        padding-bottom: 6vh;
     }
 </style>
